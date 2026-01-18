@@ -1,0 +1,54 @@
+name: remote_keyboard_controller
+description: Télécommande sécurisée pour le contrôle clavier d'un PC serveur via WSS.
+publish_to: 'none' # Empêche la publication accidentelle
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # --- COMMUNICATION ET SÉCURITÉ ---
+  http: ^1.1.0                     # Pour les requêtes d'authentification HTTPS (POST /auth/verify)
+  web_socket_channel: ^3.0.3       # Pour le canal WSS de contrôle en temps réel
+
+  # --- AUTHENTIFICATION ET PERSISTANCE ---
+  flutter_secure_storage: ^10.0.0   # Stockage sécurisé des tokens
+  shared_preferences: ^2.2.2       # Pour le stockage local du device_token et de la dernière URL
+  mobile_scanner: ^7.1.4           # Remplace qr_code_scanner (maintenu et plus performant)
+  
+  # --- GESTION DE L'ÉTAT ---
+  flutter_bloc: ^9.1.1             # State management avec BloC pattern
+  bloc: ^9.1.0                     # Core BloC library
+  equatable: ^2.0.5                # Equality helper
+  dartz: ^0.10.1                   # Either/Result pattern pour error handling
+  
+  # --- ERGONOMIE ET SENSEURS MOBILES ---
+  vibration: ^3.1.5                # Pour le feedback haptique après l'envoi d'une commande
+  sensors_plus: ^7.0.0             # Pour la détection de secousses (Shake Detector, utilisation de l'accéléromètre)
+  
+  # --- SERIALISATION JSON ---
+  # Utilisé pour convertir les modèles (AuthResponse, CommandPayload) en JSON et inversement
+  json_annotation: ^4.8.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  
+  # --- OUTILS POUR LA SERIALISATION JSON ---
+  # Nécessaires pour générer automatiquement le code boilerplate pour la sérialisation (from/toJson)
+  build_runner: ^2.4.7
+  json_serializable: ^6.7.1
+  bloc_test: ^10.0.0                # Pour tester les cubits/blocs
+
+# La section suivante est spécifique à Flutter
+flutter:
+  uses-material-design: true
+
+  # Si vous avez besoin d'icônes ou d'images spécifiques
+  # assets:
+  #   - assets/images/
